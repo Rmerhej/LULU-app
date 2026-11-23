@@ -5,15 +5,12 @@ import java.util.UUID;
 
 import javax.sql.DataSource;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
@@ -24,7 +21,8 @@ import fr.lulu.app.security.LoginAttemptService;
 import fr.lulu.app.security.LoginThrottleFilter;
 
 /**
- * Toutes les pages demandent une connexion (un seul utilisateur, défini dans .env).
+ * Toutes les pages demandent une connexion (un seul utilisateur : identifiant dans .env, mot de passe haché en base,
+ * modifiable depuis la page « Mon compte »).
  * - Mot de passe haché (BCrypt), protection CSRF sur tous les formulaires.
  * - Blocage de 15 minutes après 5 essais ratés depuis la même adresse.
  * - "Rester connectée" : jeton stocké en base (table persistent_logins), valable 30 jours,
@@ -34,7 +32,6 @@ import fr.lulu.app.security.LoginThrottleFilter;
 @Configuration
 public class SecurityConfig {
 
-    static final int MIN_PASSWORD_LENGTH = 8;
     static final Duration REMEMBER_ME = Duration.ofDays(30);
 
     /** Seules sources autorisées : le site lui-même, Google Fonts et le CDN de Bootstrap. */
@@ -111,23 +108,5 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
-    }
-
-    @Bean
-    public UserDetailsService userDetailsService(
-            @Value("${lulu.security.username}") String username,
-            @Value("${lulu.security.password:}") String password,
-            PasswordEncoder passwordEncoder) {
-
-        if (password == null || password.length() < MIN_PASSWORD_LENGTH) {
-            throw new IllegalStateException(
-                    "APP_PASSWORD absent ou trop court (" + MIN_PASSWORD_LENGTH
-                            + " caractères minimum) : ajoutez-le dans le fichier .env, puis relancez l'application.");
-        }
-
-        return new InMemoryUserDetailsManager(User.withUsername(username)
-                .password(passwordEncoder.encode(password))
-                .roles("USER")
-                .build());
     }
 }

@@ -36,6 +36,7 @@
         <a th:href="@{/offres}" th:classappend="${active == 'offres'} ? 'active'">Mes offres</a>
         <a th:href="@{/offres/nouvelle}" th:classappend="${active == 'nouvelle'} ? 'active'">Ajouter une offre</a>
         <a th:href="@{/profil}" th:classappend="${active == 'profil'} ? 'active'">Profil</a>
+        <a th:href="@{/compte}" th:classappend="${active == 'compte'} ? 'active'">Mon compte</a>
     </nav>
     <!-- Déconnexion en POST (avec jeton CSRF) -->
     <form th:action="@{/logout}" method="post" class="lulu-logout">

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mon compte')}"></head>
+
+<body>
+<div class="lulu-shell">
+    <aside th:replace="~{fragments/layout :: side('compte')}"></aside>
+
+    <main class="lulu-main">
+        <h1 class="mb-2">Mon compte</h1>
+        <p class="lulu-lead mb-4">Connectée avec l'identifiant <strong th:text="${username}">lulu</strong>.</p>
+
+        <div th:replace="~{fragments/layout :: messages}"></div>
+
+        <form th:action="@{/compte/mot-de-passe}" method="post" class="lulu-panel">
+            <h2 class="h5 mb-3">Changer mon mot de passe</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="actuel" class="form-label">Mot de passe actuel</label>
+                    <input type="password" id="actuel" name="actuel" class="form-control"
+                           autocomplete="current-password" required>
+                </div>
+                <div class="col-12"></div>
+                <div class="col-md-6">
+                    <label for="nouveau" class="form-label">Nouveau mot de passe</label>
+                    <input type="password" id="nouveau" name="nouveau" class="form-control"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                    <div class="form-text">Entre 8 et 72 caractères.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="confirmation" class="form-label">Confirmer le nouveau mot de passe</label>
+                    <input type="password" id="confirmation" name="confirmation" class="form-control"
+                           autocomplete="new-password" minlength="8" maxlength="72" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-4">Enregistrer le nouveau mot de passe</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>
